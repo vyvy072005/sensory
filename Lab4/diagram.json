@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "author": "Dasha Kanaeva",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-h2-devkitm-1", "id": "esp", "top": 2.23, "left": -14.7, "attrs": {} },
+    { "type": "wokwi-a4988", "id": "drv1", "top": 91.4, "left": 226, "rotate": 270, "attrs": {} },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "stepper1",
+      "top": -179.4,
+      "left": 141.6,
+      "attrs": { "display": "angle" }
+    },
+    {
+      "type": "wokwi-ky-040",
+      "id": "encoder1",
+      "top": 118.2,
+      "left": 346.9,
+      "rotate": 90,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "drv1:1B", "stepper1:B-", "black", [ "v0" ] ],
+    [ "drv1:1A", "stepper1:B+", "green", [ "v0" ] ],
+    [ "stepper1:A+", "drv1:2A", "blue", [ "v0" ] ],
+    [ "stepper1:A-", "drv1:2B", "red", [ "v0" ] ],
+    [ "drv1:SLEEP", "drv1:RESET", "green", [ "v15.92", "h-9.9" ] ],
+    [ "drv1:DIR", "esp:2", "magenta", [ "v153.6", "h-326.4", "v-240" ] ],
+    [ "drv1:STEP", "esp:3", "orange", [ "v144", "h-307.2", "v-220.8" ] ],
+    [ "drv1:VDD", "esp:5V", "red", [ "v-96.15", "h-364.72", "v144" ] ],
+    [ "drv1:GND.2", "esp:GND.3", "black", [ "v-28.95", "h-124.72", "v86.4" ] ],
+    [ "encoder1:VCC", "esp:5V", "red", [ "h-384.4", "v-48", "h-28.8" ] ],
+    [ "encoder1:GND", "esp:GND.3", "black", [ "v0" ] ],
+    [ "encoder1:SW", "esp:10", "green", [ "v0" ] ],
+    [ "encoder1:DT", "esp:11", "green", [ "v0" ] ],
+    [ "encoder1:CLK", "esp:25", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
